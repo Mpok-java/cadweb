@@ -29,7 +29,7 @@ def form_categoria(request):
     return render(request, 'categoria/formulario.html', contexto)
 
 def recarregar_categoria(request):
-    # Aqui você pode adicionar a lógica para recarregar os dados da categoria, se necessário.
+    
     return redirect('categoria')
 
 def editar_categoria(request, id):
@@ -51,10 +51,23 @@ def editar_categoria(request, id):
     return render(request, 'categoria/formulario.html', {'form': form,})
 
 def remover_categoria(request, id):
-    categoria = Categoria.objects.get(pk=id)
-    categoria.delete()
+    try:
+        categoria = Categoria.objects.get(pk=id)
+        categoria.delete()
+        messages.success(request, 'Categoria removida com sucesso!')
+    except Categoria.DoesNotExist:
+        messages.error(request, 'Categoria não encontrada.')
+
     return redirect('categoria')
 
 def detalhes_categoria(request, id):
-    categoria = Categoria.objects.get(pk=id)
-    return render(request, 'categoria/detalhes.html', {'categoria': categoria})
+    try:
+        categoria = Categoria.objects.get(pk=id)
+    except Categoria.DoesNotExist:
+        messages.error(request, 'Categoria não encontrada.')
+        return redirect('categoria')
+
+    contexto = {
+            'categoria': categoria,
+        }
+    return render(request, 'categoria/detalhes.html', contexto)
