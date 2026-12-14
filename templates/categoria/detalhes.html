@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+
+{% block titulo_conteudo  %} Detalhes da Categoria {% endblock %}
+
+
+{% block conteudo  %}  
+
+    {% for item in lista %}
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p> ID: {{item.id}} </p>
+        <p> NOME: {{item.nome}} </p>
+        <p> ORDEM: {{item.ordem}} </p>
+        <button onclick="location = '{% url "categoria" %}'" class = "btn btn-secondary mt-4" type = "button">Voltar</button>
+    {% endfor %}
+
+{% endblock %}
