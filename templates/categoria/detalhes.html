@@ -6,13 +6,88 @@
 
 {% block conteudo  %}  
 
-    {% for item in lista %}
-        {% csrf_token %}
-        {{ form.as_p }}
-        <p> ID: {{item.id}} </p>
-        <p> NOME: {{item.nome}} </p>
-        <p> ORDEM: {{item.ordem}} </p>
-        <button onclick="location = '{% url "categoria" %}'" class = "btn btn-secondary mt-4" type = "button">Voltar</button>
-    {% endfor %}
+    <p>
+        <label class="form-label">ID:</label>
+        <input type="text" class="form-control" value="{{ categoria.id }}" readonly>
+    </p>
+
+    <p>
+        <label class="form-label">Nome:</label>
+        <input type="text" class="form-control" value="{{ categoria.nome }}" readonly>
+    </p>
+
+    <p>
+        <label class="form-label">Ordem:</label>
+        <input type="text" class="form-control" value="{{ categoria.ordem }}" readonly>
+    </p>
+
+    <button onclick="location.href='{% url "editar_categoria" categoria.id %}'" class="btn btn-primary mt-4" type="button">Alterar</button>
+    <button onclick="location.href='{% url "categoria" %}'" class="btn btn-secondary mt-4" type="button">Voltar</button>
+
+
+
+    <!--div class="card p-3">
+        <p> <strong> ID: </strong> {{categoria.id}} </p>
+        <p> <strong> NOME: </strong> {{categoria.nome}} </p>
+        <p> <strong> ORDEM: </strong> {{categoria.ordem}} </p>
+
+        <div class="mt-2">
+            <button
+                type="button"
+                class="btn btn-warning"
+                onclick="alternarCampos('campos-extras')"
+                >
+            Mostrar / Ocultar Campos
+        </button>
+
+        <button
+            type="button"
+            class="btn btn-primary"
+            onclick="location.href='{% url "categoria" %}'"
+            >
+            Voltar
+        </button>
+        </div-->
+        <!-- Campos ocultos inicialmente >
+        <div id="campos-extras" class="d-none mt-3 border-top pt-3">
+            <form method="post" action="{% url 'editar_categoria' categoria.id %}">
+                {% csrf_token %}
+
+                <div class="mb-2">
+                    <label for="id_nome" class="form-label">Nome:</label>
+                    <input
+                        type="text"
+                        id="id_nome"
+                        name="nome"
+                        class="form-control"
+                        value="{{ categoria.nome }}"
+                    >
+                </div>
+
+                <div class="mb-2">
+                    <label for="id_ordem" class="form-label">Ordem:</label>
+                    <input
+                        type="number"
+                        id="id_ordem"
+                        name="ordem"
+                        class="form-control"
+                        value="{{ categoria.ordem }}"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-success mt-2">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function alternarCampos(idElemento) {
+            const bloco = document.getElementById(idElemento);
+            if (bloco) {
+                bloco.classList.toggle("d-none");
+            }
+        }
+    </script -->
+    </div>
 
 {% endblock %}
