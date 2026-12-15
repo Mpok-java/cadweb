@@ -1,6 +1,6 @@
 from django import forms
 from .models import *
-
+from datetime import date
 
 class CategoriaForm(forms.ModelForm):
     class Meta:
@@ -34,3 +34,8 @@ class ClienteForm(forms.ModelForm):
             'datanasc':forms.DateInput(attrs={'class': 'data form-control', 'placeholder': 'Data de Nascimento'}, format='%d/%m/%Y'),
         }
 
+    def clean_datanasc(self):
+        datanascimento = self.cleaned_data.get('datanascimento')
+        if datanascimento and datanascimento > date.today():
+            raise forms.ValidationError('A data de nascimento não pode ser maior que a data atual.')
+        return datanascimento

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo  %} Formulário de Cliente {% endblock %}
+
+{% block conteudo %}
+
+<form method = "post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class = "btn btn-primary mt-4" type = "submit">Salvar</button>
+
+</form>
+
+
+
+{% endblock %}

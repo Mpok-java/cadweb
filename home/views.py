@@ -41,7 +41,7 @@ def editar_categoria(request, id):
     except Categoria.DoesNotExist:
         messages.error(request, 'Operação não encontrada.')
         return redirect('categoria')
-    return redirect('categoria')
+
     
     if request.method == 'POST':
         form = CategoriaForm(request.POST, instance=categoria)
@@ -107,7 +107,7 @@ def editar_cliente(request, id):
         return redirect('cliente')
 
     if request.method == 'POST':
-        form = ClienteForm(request.POST)
+        form = ClienteForm(request.POST, instance=cliente)
         if form.is_valid():
             cliente = form.save()
             messages.success(request, 'Operação realizada com Sucesso')
@@ -115,7 +115,7 @@ def editar_cliente(request, id):
         else:
             messages.error(request, 'Erro ao salvar o registro')
     else:
-        form = ClienteForm()
+        form = ClienteForm(instance=cliente)
 
     return render(request, 'cliente/form.html', {'form': form,})
 

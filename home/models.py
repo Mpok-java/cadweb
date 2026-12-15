@@ -19,7 +19,7 @@ class Cliente(models.Model):
         return self.nome
 
     @property
-    def clean_datanasc(self):
+    def datanascimento(self):
         """ Retorna a data de nascimento no formato DD/MM/AAAA """
         if self.datanasc:
             return self.datanasc.strftime('%d/%m/%Y')
