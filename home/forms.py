@@ -35,11 +35,11 @@ class ClienteForm(forms.ModelForm):
         }
 
     def clean_datanasc(self):
-        datanascimento = self.cleaned_data.get('datanascimento')
+        datanascimento = self.cleaned_data.get('datanasc')
         if datanascimento and datanascimento > date.today():
             raise forms.ValidationError('A data de nascimento não pode ser maior que a data atual.')
         return datanascimento
-
+    
 
 class ProdutoForm(forms.ModelForm):
     class Meta:

@@ -137,3 +137,8 @@ def remover_cliente(request, id):
 
 
 ######################################## VIEWS PARA PRODUTO #########################################
+def produto(request):
+    contexto = {
+        'lista': Produto.objects.all().order_by('-id'),
+    }
+    return render(request, 'cliente/lista.html', contexto)
