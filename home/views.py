@@ -165,7 +165,7 @@ def editar_produto(request, id):
         return redirect('produto')
     
     if request.method == 'POST':
-        form = ProdutoForm(request.POST, instace=produto)
+        form = ProdutoForm(request.POST, instance=produto)
         if form.is_valid():
             produto = form.save()
             messages.success(request, 'Operação realizado com Sucesso')
@@ -183,7 +183,7 @@ def remover_produto(request, id):
         messages.success(request, 'Registro removido com sucesso!')
     except Produto.DoesNotExist:
         messages.error(request, 'Registro não encontrado.')
-        produto.delete()
+    produto.delete()
     return redirect('produto')
 
 def detalhes_produto(request, id):
