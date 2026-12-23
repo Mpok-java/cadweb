@@ -141,4 +141,50 @@ def produto(request):
     contexto = {
         'lista': Produto.objects.all().order_by('-id'),
     }
-    return render(request, 'cliente/lista.html', contexto)
+    return render(request, 'produto/lista.html', contexto)
+
+def form_produto(request):
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST)
+        if form.is_valid():
+            produto = form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('produto')
+        else:
+            messages.error(request, 'Erro ao salvar o registro')
+    else:
+        form = ProdutoForm()
+
+    return render(request, 'produto/form.html', {'form': form})
+
+def editar_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+    
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST, instace=produto)
+        if form.is_valid():
+            produto = form.save()
+            messages.success(request, 'Operação realizado com Sucesso')
+            return redirect('produto')
+        else:
+            messages.error(request, 'Erro ao salvar o registro')
+    else:
+        form = ProdutoForm(instance=produto)
+
+    return render(request, 'produto/form.html', {'form': form,})
+
+def remover_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+        messages.success(request, 'Registro removido com sucesso!')
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado.')
+        produto.delete()
+    return redirect('produto')
+
+def detalhes_produto(request):
+    return render(request, 'produto/lista.html')
