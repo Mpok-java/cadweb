@@ -11,9 +11,11 @@
     <thead>
       <tr>
         <th>ID</th>
+        <th>#</th>
         <th>Nome</th>
         <th>Preço(R$)</th>
         <th>Categoria</th>
+        <th>Qtde</th>
          <th>Ações</th>
       </tr>
     </thead>
@@ -21,11 +23,20 @@
     {% for produto in lista %}
       <tr>
         <td>{{ produto.id }}</td>
+        <td>
+          {% if produto.img_base64 %}
+            <img src="{{ produto.img_base64 }}" alt="{{ produto.nome }}" width="60" height="60" style="object-fit: cover;">
+          {% else %}
+            <span class="text-muted">-</span>
+          {% endif %}
+        </td>
         <td>{{ produto.nome }}</td>
         <td>{{ produto.preco}}</td>
         <td>{{ produto.categoria }}</td>
+        <td>{{ produto.estoque.qtde }}</td>
         <td>
-          <button onclick="location='#'" class="btn btn-info btn-sm">Detalhes </button>
+          <button onclick="location='{% url 'detalhes_produto' produto.id %}'" class="btn btn-info btn-sm">Detalhes </button>
+          <a href="{% url 'ajustar_estoque' produto.id %}" class="btn btn-sucess btn-sm">Estoque</a>
           <a href="{% url 'editar_produto' produto.id %}" class="btn btn-warning btn-sm">Editar</a>
           <a href="{% url 'remover_produto' produto.id %}" class="btn btn-danger btn-sm" 
           onclick="return confirm('Tem certeza que deseja remover este registro?');">Remover</a>

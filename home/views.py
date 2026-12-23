@@ -175,7 +175,7 @@ def editar_produto(request, id):
     else:
         form = ProdutoForm(instance=produto)
 
-    return render(request, 'produto/form.html', {'form': form,})
+    return render(request, 'produto/form.html', {'form': form})
 
 def remover_produto(request, id):
     try:
@@ -186,5 +186,29 @@ def remover_produto(request, id):
         produto.delete()
     return redirect('produto')
 
-def detalhes_produto(request):
-    return render(request, 'produto/lista.html')
+def detalhes_produto(request, id):
+    try:
+        detalhes = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Produto não encontrado.')
+        return redirect('produto')
+
+    contexto = {
+        'produto': detalhes
+    }
+
+    return render(request, 'produto/detalhes.html', contexto)
+
+def ajustar_estoque(request, id):
+    produto = produto = Produto.objects.get(pk=id)
+    estoque = produto.estoque # pega o objeto estoque relacionado ao produto
+    if request.method == 'POST':
+        form = EstoqueForm(request.POST, instance=estoque)
+        if form.is_valid():
+            estoque = form.save()
+            lista = []
+            lista.append(estoque.produto) 
+            return render(request, 'produto/lista.html', {'lista': lista})
+    else:
+         form = EstoqueForm(instance=estoque)
+    return render(request, 'produto/estoque.html', {'form': form,})
